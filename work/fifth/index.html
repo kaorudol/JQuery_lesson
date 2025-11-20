@@ -84,6 +84,26 @@
     </div>
     <script src="../../common/js/jquery.js"></script>
     <script>
+$(function(){
+$(".select").on("change", function(){
+	var erabu = $(this).val();
+	console.log(erabu);
+  
+$(".list>li").each(function(index, element){
+		  var cat = $(this).data("categoryType");
+      console.log(cat)
+    // console.log($(element).text());
+    if (erabu === "all" || erabu === cat) {
+        $(this).show();
+        } else {
+        $(this).hide();
+        }
+    });
+		})
+  })
+
+  
+
       // 今回やるのはフィルタリング機能です。
       // selectボックスをクリックして言語を選び、その言語と関係のあるリストだけが表示されるプログラムです。
       // [処理の流れ]
@@ -102,3 +122,5 @@
     </script>
   </body>
 </html>
+
+
